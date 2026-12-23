@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT TKA SD - Matematika (30 Soal | 60 Menit)</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
+
+    /* HEADER */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; }
+    .brand p { font-size: 12px; opacity: 0.85; }
+    .timer-box {
+      background: rgba(255,255,255,0.18);
+      padding: 8px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 16px; letter-spacing: 1px;
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .timer-box.warning { background: #dc2626; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px; }
+    .hidden { display: none !important; }
+
+    /* LOGIN CARD */
+    .login-wrapper { max-width: 560px; margin: 36px auto; }
+    .card {
+      background: var(--card); border-radius: 16px;
+      box-shadow: var(--shadow); padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .login-header { text-align: center; margin-bottom: 24px; }
+    .login-header h2 { font-size: 22px; color: var(--primary); margin-bottom: 6px; }
+    .login-header p { font-size: 14px; color: var(--muted); }
+    .badge-info {
+      display: inline-flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .badge {
+      background: var(--primary-bg); color: var(--primary);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    .form-control {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 14px; transition: 0.2s;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; border: none;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-warning { background: #f59e0b; color: #fff; }
+    .btn-warning:hover { background: #d97706; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-block { width: 100%; padding: 13px; font-size: 15px; }
+
+    /* EXAM LAYOUT */
+    .exam-grid { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .exam-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+    .q-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .q-num { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .q-type-badge {
+      background: #e0e7ff; color: #3730a3; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .q-text { font-size: 15.5px; margin-bottom: 16px; white-space: pre-line; }
+    .q-media {
+      margin: 14px 0 18px; padding: 12px; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 12px; text-align: center; overflow-x: auto;
+    }
+    .q-table {
+      width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; background: #fff;
+    }
+    .q-table th, .q-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+    .q-table th { background: #e2e8f0; font-weight: 700; }
+
+    /* OPTIONS */
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .option-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 16px; border: 2px solid var(--border);
+      border-radius: 12px; cursor: pointer; transition: 0.15s; background: #fff;
+    }
+    .option-item:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-bg); font-weight: 600; }
+    .opt-key {
+      min-width: 28px; height: 28px; border-radius: 50%;
+      background: #f3f4f6; color: #374151; font-weight: 700; font-size: 13px;
+      display: grid; place-items: center;
+    }
+    .option-item.selected .opt-key { background: var(--primary); color: #fff; }
+    .opt-content { flex: 1; font-size: 14.5px; }
+
+    .q-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
+    }
+
+    /* NAVIGATOR */
+    .nav-card h3 { font-size: 15px; margin-bottom: 12px; color: var(--primary); }
+    .student-mini {
+      background: var(--primary-bg); padding: 10px 12px; border-radius: 10px;
+      font-size: 12.5px; margin-bottom: 14px; line-height: 1.5;
+    }
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .nav-btn {
+      height: 38px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.15s;
+    }
+    .nav-btn.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(30,64,175,0.25); }
+    .nav-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-btn.flagged { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted); margin-bottom: 16px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #cbd5e1; }
+    .dot.answered { background: var(--success); border-color: var(--success); }
+    .dot.flagged { background: #f59e0b; border-color: #f59e0b; }
+
+    /* RESULT PAGE */
+    .result-hero {
+      text-align: center; padding: 28px; background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; border-radius: 16px; margin-bottom: 24px;
+    }
+    .score-circle {
+      width: 130px; height: 130px; border-radius: 50%; margin: 16px auto;
+      background: rgba(255,255,255,0.18); border: 5px solid #fff;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .score-circle .val { font-size: 38px; font-weight: 800; line-height: 1; }
+    .score-circle .lbl { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+    .result-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .stat-box { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid var(--border); text-align: center; }
+    .stat-box .num { font-size: 24px; font-weight: 800; }
+    .stat-box .label { font-size: 12.5px; color: var(--muted); }
+
+    .review-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px; border-left: 5px solid var(--muted);
+    }
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.wrong { border-left-color: var(--danger); }
+    .review-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill.correct { background: var(--success-bg); color: var(--success); }
+    .pill.wrong { background: var(--danger-bg); color: var(--danger); }
+    .pembahasan-box {
+      margin-top: 12px; padding: 12px 14px; background: #f8fafc;
+      border-radius: 10px; border: 1px dashed #cbd5e1; font-size: 13.5px;
+    }
+    .pembahasan-box strong { color: var(--primary); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: grid; place-items: center; z-index: 200; padding: 16px;
+    }
+    .modal { background: #fff; padding: 24px; border-radius: 16px; max-width: 420px; width: 100%; text-align: center; }
+    .modal h3 { margin-bottom: 10px; color: var(--primary); }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .modal-actions { display: flex; justify-content: center; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">TKA</div>
+      <div>
+        <h1>CAT TKA SD - MATEMATIKA</h1>
+        <p>Asisten Tryout TKA | 30 Soal &bull; Durasi 60 Menit</p>
+      </div>
+    </div>
+    <div id="timerBox" class="timer-box hidden">
+      <span>⏱</span>
+      <span id="timerText">60:00</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HALAMAN LOGIN / AWAL -->
+    <section id="loginSection" class="login-wrapper">
+      <div class="card">
+        <div class="login-header">
+          <h2>Registrasi Peserta CAT TKA SD</h2>
+          <p>Silakan lengkapi identitas peserta untuk memulai ujian Matematika (MTK 2).</p>
+          <div class="badge-info">
+            <span class="badge">📚 30 Soal</span>
+            <span class="badge">⏱ 60 Menit</span>
+            <span class="badge">✅ Skor & Pembahasan Otomatis</span>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="namaLengkap">Nama Lengkap</label>
+            <input type="text" id="namaLengkap" class="form-control" placeholder="Masukkan nama lengkap" required />
+          </div>
+          <div class="form-group">
+            <label for="asalSekolah">Asal Sekolah</label>
+            <input type="text" id="asalSekolah" class="form-control" placeholder="Contoh: SDN Maju Jaya 1" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tanggalLahir">Tanggal Lahir</label>
+              <input type="date" id="tanggalLahir" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="nomorAbsen">Nomor Absen</label>
+              <input type="number" id="nomorAbsen" class="form-control" min="1" placeholder="Contoh: 12" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Mulai Ujian Sekarang</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN UJIAN -->
+    <section id="examSection" class="hidden">
+      <div class="exam-grid">
+        <div class="card">
+          <div class="q-header">
+            <div class="q-num" id="questionNumberTitle">Soal No. 1</div>
+            <div class="q-type-badge">Pilihan Ganda</div>
+          </div>
+
+          <div id="questionContent" class="q-text"></div>
+          <div id="questionMedia" class="q-media hidden"></div>
+          <div id="optionsContainer" class="options-list"></div>
+
+          <div class="q-footer">
+            <button type="button" class="btn btn-secondary" id="prevBtn">&larr; Sebelumnya</button>
+            <button type="button" class="btn btn-warning" id="flagBtn">⚑ Ragu-ragu</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Selanjutnya &rarr;</button>
+          </div>
+        </div>
+
+        <aside class="card nav-card">
+          <h3>Navigasi Soal</h3>
+          <div class="student-mini" id="studentMiniInfo"></div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="legend">
+            <span><i class="dot answered"></i> Dijawab</span>
+            <span><i class="dot flagged"></i> Ragu-ragu</span>
+            <span><i class="dot"></i> Belum</span>
+          </div>
+          <button type="button" class="btn btn-success btn-block" id="finishBtn">Selesai &amp; Lihat Hasil</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN HASIL & PEMBAHASAN -->
+    <section id="resultSection" class="hidden">
+      <div class="result-hero">
+        <h2>Hasil Akhir CAT TKA SD - Matematika</h2>
+        <p id="resultStudentInfo" style="opacity:0.95; margin-top:6px;"></p>
+        <div class="score-circle">
+          <div class="val" id="finalScore">0</div>
+          <div class="lbl">SKOR AKHIR</div>
+        </div>
+        <div id="sheetStatus" style="margin-top:8px; font-size:13px; background:rgba(255,255,255,0.2); display:inline-block; padding:4px 14px; border-radius:999px;">
+          ⏳ Menyimpan hasil ke Google Sheets...
+        </div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">🖨 Cetak Hasil</button>
+          <button type="button" class="btn btn-warning" onclick="location.reload()">↻ Ulangi Ujian</button>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-box">
+          <div class="num" style="color:var(--success)" id="statCorrect">0</div>
+          <div class="label">Jawaban Benar</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--danger)" id="statWrong">0</div>
+          <div class="label">Jawaban Salah</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--warning)" id="statEmpty">0</div>
+          <div class="label">Tidak Dijawab</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--primary)" id="statTime">00:00</div>
+          <div class="label">Waktu Pengerjaan</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--primary); margin-bottom:16px;">Kunci Jawaban &amp; Pembahasan Lengkap</h3>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL KONFIRMASI -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Akhiri Ujian?</h3>
+      <p id="confirmText">Apakah Anda yakin ingin mengumpulkan jawaban sekarang?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelFinishBtn">Batal</button>
+        <button type="button" class="btn btn-success" id="confirmFinishBtn">Ya, Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_DURATION_SECONDS = 60 * 60; // 60 menit
+
+    // Bank 30 Soal sesuai file MTK 2.pdf
+    const QUESTIONS = [
+      {
+        num: 1,
+        text: "Pak Mahmud seorang pedagang beras. Beliau memiliki persediaan beras di gudang 3.372 kg. Persediaan beras di toko 1.845 kg. Beras tersebut dijual, tersisa 2.928 kg. Jumlah beras yang dijual adalah ... kg.",
+        options: { A: "2.289", B: "3.289", C: "3.455", D: "4.455" },
+        answer: "A",
+        explanation: "Total persediaan beras = 3.372 + 1.845 = 5.217 kg. Jumlah beras yang dijual = 5.217 - 2.928 = 2.289 kg."
+      },
+      {
+        num: 2,
+        text: "Persediaan pulpen di Koperasi Sekolah Tunas Bangsa ada 2 jenis pulpen. Pulpen pertama berwarna hitam ada 37 pak, setiap pak berisi 10 pulpen. Pulpen kedua berwarna biru ada 46 pak, setiap pak berisi 12 pulpen. Selama satu minggu pulpen hitam tersisa 245 buah dan pulpen biru tersisa 188 buah. Banyak pulpen yang terjual di Koperasi Sekolah Tunas Bangsa adalah ... pulpen.",
+        options: { A: "922", B: "904", C: "489", D: "472" },
+        answer: "C",
+        explanation: "Pulpen hitam = 37 × 10 = 370 (terjual: 370 - 245 = 125). Pulpen biru = 46 × 12 = 552 (terjual: 552 - 188 = 364). Total terjual = 125 + 364 = 489 pulpen."
+      },
+      {
+        num: 3,
+        text: "Perhatikan garis bilangan berikut!\n\nDari garis bilangan tersebut dapat diambil pernyataan sebagai berikut:\n1) Jarak antara Bima dan Deni adalah 6\n2) Jarak antara Cika dan Ani adalah -6\n3) Jarak Bima dan Ani adalah 9\n4) Jika Bima bergerak ke kiri 2 langkah, maka jarak Bima dan Cika adalah 5\n5) Jika Ani bergerak ke kanan 3 langkah, maka jarak Ani dan Deni adalah 6\n6) Jika Deni bergerak ke kanan 2 langkah, maka jarak Deni dan Cika adalah -5\n\nPernyataan yang benar adalah ...",
+        media: `<svg width="520" height="95" viewBox="0 0 520 95" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="60" x2="500" y2="60" stroke="#1e293b" stroke-width="2"/>
+          <polygon points="15,60 23,55 23,65" fill="#1e293b"/><polygon points="505,60 497,55 497,65" fill="#1e293b"/>
+          ${[-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8].map((n,i)=>{
+            const x = 35 + i*28;
+            return `<line x1="${x}" y1="54" x2="${x}" y2="66" stroke="#1e293b" stroke-width="1.5"/>
+                    <text x="${x}" y="82" font-size="12" text-anchor="middle" fill="#1e293b">${n}</text>`;
+          }).join('')}
+          <text x="119" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e40af">Bima</text>
+          <path d="M119 24 V48 M113 42 L119 48 L125 42" stroke="#1e40af" stroke-width="2.5" fill="none"/>
+          <text x="203" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e40af">Cika</text>
+          <path d="M203 24 V48 M197 42 L203 48 L209 42" stroke="#1e40af" stroke-width="2.5" fill="none"/>
+          <text x="287" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e40af">Deni</text>
+          <path d="M287 24 V48 M281 42 L287 48 L293 42" stroke="#1e40af" stroke-width="2.5" fill="none"/>
+          <text x="371" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e40af">Ani</text>
+          <path d="M371 24 V48 M365 42 L371 48 L377 42" stroke="#1e40af" stroke-width="2.5" fill="none"/>
+        </svg>`,
+        options: { A: "1), 2), 3)", B: "1), 3), 4)", C: "2), 3), 5)", D: "2), 5), 6)" },
+        answer: "B",
+        explanation: "Posisi: Bima=-5, Cika=-2, Deni=1, Ani=4. Jarak selalu bernilai positif. (1) |1 - (-5)| = 6 (Benar). (3) |4 - (-5)| = 9 (Benar). (4) Bima ke kiri 2 -> -7, jarak ke Cika (-2) = |-2 - (-7)| = 5 (Benar)."
+      },
+      {
+        num: 4,
+        text: "Perhatikan tabel harga di warung Ceria!\nHari ini Ari merayakan ulang tahunnya bersama Beno, Calisa, dan Udin.\n• Ari memesan 1 porsi seblak dan es doger\n• Beno memesan 1 porsi bakso goreng dan es jeruk\n• Calisa memesan 1 porsi cilok dan es doger\n• Udin memesan 2 porsi telur gulung dan 1 gelas es jus\n\nPerhatikan pernyataan berikut:\n1. Total tagihan yang harus dibayar Ari adalah Rp47.000,00\n2. Harga 2 porsi telur gulung dan 1 gelas es jus adalah Rp15.000\n3. Pesanan Calisa adalah pesanan dengan harga termurah\n4. Harga makanan yang paling murah adalah cilok\n5. Jumlah uang kembalian yang diterima Ari jika ia membayar dengan 1 lembar uang Rp50.000,00 adalah Rp3.000,00\n\nPernyataan yang benar adalah ...",
+        media: `<table class="q-table">
+          <thead><tr><th>No</th><th>Makanan (per porsi)</th><th>Harga</th><th>Minuman</th><th>Harga</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Cilok</td><td>Rp 5.000,00</td><td>Es Teh</td><td>Rp 2.000,00</td></tr>
+            <tr><td>2</td><td>Seblak</td><td>Rp 7.500,00</td><td>Es Jeruk</td><td>Rp 3.000,00</td></tr>
+            <tr><td>3</td><td>Telur Gulung</td><td>Rp 6.000,00</td><td>Es Jus</td><td>Rp 3.500,00</td></tr>
+            <tr><td>4</td><td>Bakso Goreng</td><td>Rp 8.000,00</td><td>Es Doger</td><td>Rp 4.000,00</td></tr>
+          </tbody>
+        </table>`,
+        options: { A: "1, 2, dan 3", B: "1, 2, dan 4", C: "1, 3, dan 5", D: "2, 3, dan 5" },
+        answer: "C",
+        explanation: "Ari = 7.500+4.000 = 11.500. Beno = 8.000+3.000 = 11.000. Calisa = 5.000+4.000 = 9.000 (termurah). Udin = 2(6.000)+3.500 = 15.500. Total = 47.000. Kembalian dari 50.000 = 3.000. Jadi pernyataan benar: 1, 3, dan 5."
+      },
+      {
+        num: 5,
+        text: "Siska memiliki mainan berbentuk kubus dengan luas permukaan 3.456 cm². Volume mainan milik Siska adalah ... cm³.",
+        options: { A: "2.744", B: "4.096", C: "13.824", D: "17.576" },
+        answer: "C",
+        explanation: "LP = 6 × s² → 3.456 = 6 × s² → s² = 576 → s = 24 cm. Volume = s³ = 24 × 24 × 24 = 13.824 cm³."
+      },
+      {
+        num: 6,
+        text: "Menjelang Hari Raya Idul Fitri, Bu Hamidah akan membagikan bingkisan kepada tetangganya berupa sembako. Beliau menyediakan 48 kg gula pasir, 84 kg gandum, dan 108 kg beras. Sembako tersebut ada dalam bungkusan 1 kg dan akan dibuat bingkisan dengan isi sama baik jenis maupun jumlahnya.\n\nPerhatikan pernyataan berikut:\n1.) Bu Hamidah dapat membuat sebanyak-banyaknya 8 bingkisan\n2.) Bu Hamidah dapat membuat sebanyak-banyaknya 12 bingkisan\n3.) Gandum dalam setiap bingkisan ada 7 bungkus\n4.) Beras dalam setiap bingkisan ada 8 bungkus\n5.) Selisih gula pasir dan gandum setiap bingkisan ada 3 bungkus\n\nPernyataan yang benar adalah ...",
+        options: { A: "1, 2, dan 4", B: "1, 3, dan 4", C: "2, 3, dan 4", D: "2, 3, dan 5" },
+        answer: "D",
+        explanation: "FPB(48, 84, 108) = 12 bingkisan (2 benar). Tiap bingkisan: gula = 48/12 = 4, gandum = 84/12 = 7 (3 benar), beras = 108/12 = 9. Selisih gula dan gandum = 7 - 4 = 3 (5 benar)."
+      },
+      {
+        num: 7,
+        text: "Arman, Candra, dan Dika berlatih renang di tempat yang sama. Arman berlatih setiap 4 hari sekali, Candra setiap 6 hari sekali, dan Dika setiap 9 hari sekali. Pada tanggal 21 Januari 2024, mereka berlatih renang bersama untuk yang kedua kalinya. Mereka bertiga berlatih renang bersama untuk pertama kalinya pada tanggal ...",
+        options: { A: "15 Desember 2023", B: "16 Desember 2023", C: "25 Februari 2024", D: "26 Februari 2024" },
+        answer: "B",
+        explanation: "KPK(4, 6, 9) = 36 hari. 36 hari sebelum 21 Januari 2024: 21 hari mundur ke 31 Desember 2023, sisa 15 hari → 31 - 15 = 16 Desember 2023."
+      },
+      {
+        num: 8,
+        text: "Pak Guru mempunyai empat kartu bilangan. Andi mendapat kartu 182%, Budi 1,83; Candra 24/13; dan Deni 9/11. Urutan kartu yang dipegang masing-masing anak dari yang terkecil adalah ...",
+        options: { A: "Deni, Andi, Budi, Candra", B: "Deni, Budi, Andi, Candra", C: "Andi, Budi, Deni, Candra", D: "Andi, Deni, Budi, Candra" },
+        answer: "A",
+        explanation: "Ubah ke desimal: Andi = 1,82; Budi = 1,83; Candra = 24/13 ≈ 1,846; Deni = 9/11 ≈ 0,818. Urutan dari terkecil: Deni, Andi, Budi, Candra."
+      },
+      {
+        num: 9,
+        text: "Pak Rudi mempunyai 37,5 kg beras. Sebanyak 2/5 bagian diberikan kepada anaknya, untuk ibunya 7 1/2 kg, dan sebanyak 10% disumbangkan ke panti asuhan. Sisanya dijual kepada dua pedagang. Pedagang pertama mendapat dua kali lebih banyak dari pedagang kedua.\n\nPerhatikan pernyataan berikut:\n1) Berat beras yang diterima pedagang pertama 7,25 kg.\n2) Berat beras yang diterima pedagang kedua 3 3/4 kg.\n3) Berat beras yang diberikan kepada anaknya 15,5 kg.\n4) Berat beras yang disumbangkan ke panti asuhan 3 3/4 kg.\n5) Jumlah berat beras yang dijual kepada dua pedagang 11,25 kg.\n\nPernyataan di atas yang benar ditunjukkan nomor ...",
+        options: { A: "1, 2 dan 3", B: "1, 2 dan 4", C: "2, 3 dan 4", D: "2, 4 dan 5" },
+        answer: "D",
+        explanation: "Anak = 2/5 × 37,5 = 15 kg. Ibu = 7,5 kg. Panti = 10% × 37,5 = 3,75 kg (3 3/4 kg) → (4) Benar. Sisa dijual = 37,5 - (15 + 7,5 + 3,75) = 11,25 kg → (5) Benar. Pedagang 2 = 1/3 × 11,25 = 3,75 kg (3 3/4 kg) → (2) Benar. Pedagang 1 = 7,5 kg."
+      },
+      {
+        num: 10,
+        text: "Perhatikan denah dengan skala 1 : 2.000 berikut! Berdasarkan gambar tersebut, jarak sebenarnya rumah Siti ke sekolah jika melewati jalur terdekat adalah ... meter.",
+        media: `<svg width="460" height="170" viewBox="0 0 460 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="440" height="150" rx="14" fill="#ecfdf5" stroke="#10b981"/>
+          <rect x="35" y="65" width="75" height="35" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="72" y="87" font-size="11" text-anchor="middle" font-weight="bold">Rumah Sakit</text>
+          <rect x="200" y="22" width="70" height="32" rx="6" fill="#fef3c7" stroke="#d97706"/>
+          <text x="235" y="42" font-size="11" text-anchor="middle" font-weight="bold">Sekolah</text>
+          <rect x="200" y="116" width="70" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="235" y="136" font-size="11" text-anchor="middle" font-weight="bold">Mushola</text>
+          <rect x="350" y="65" width="78" height="35" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="389" y="87" font-size="11" text-anchor="middle" font-weight="bold">Rumah Siti</text>
+          <line x1="110" y1="72" x2="200" y2="38" stroke="#334155" stroke-width="1.5"/>
+          <text x="148" y="48" font-size="11" font-weight="bold">3 cm</text>
+          <line x1="270" y1="38" x2="350" y2="72" stroke="#334155" stroke-width="2"/>
+          <text x="315" y="48" font-size="11" font-weight="bold" fill="#dc2626">4 cm</text>
+          <line x1="110" y1="83" x2="350" y2="83" stroke="#334155" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="230" y="79" font-size="11" text-anchor="middle" font-weight="bold">8 cm</text>
+          <line x1="110" y1="94" x2="200" y2="132" stroke="#334155" stroke-width="1.5"/>
+          <text x="145" y="122" font-size="11" font-weight="bold">2,5 cm</text>
+          <line x1="270" y1="132" x2="350" y2="94" stroke="#334155" stroke-width="1.5"/>
+          <text x="315" y="122" font-size="11" font-weight="bold">4 cm</text>
+          <rect x="20" y="128" width="110" height="24" rx="6" fill="#1e40af"/>
+          <text x="75" y="144" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">Skala 1 : 2.000</text>
+        </svg>`,
+        options: { A: "80", B: "60", C: "50", D: "40" },
+        answer: "A",
+        explanation: "Jarak peta terdekat rumah Siti ke sekolah = 4 cm. Jarak sebenarnya = 4 × 2.000 = 8.000 cm = 80 meter."
+      },
+      {
+        num: 11,
+        text: "Perbandingan uang jajan Yuli dan Tri adalah 5 : 6, sedangkan perbandingan uang jajan Tri dan Asti adalah 2 : 3. Uang saku yang dimiliki Yuli adalah Rp10.000,00.\n\nPerhatikan pernyataan berikut:\n(1) Jumlah uang Asti Rp4.500,00.\n(2) Jumlah uang Tri Rp12.000,00.\n(3) Selisih uang Yuli dan Tri Rp8.000,00.\n(4) Selisih uang Yuli dan Tri Rp2.000,00.\n(5) Jumlah uang Tri dan Asti Rp30.000,00.\n\nPernyataan yang benar ditunjukkan nomor ...",
+        options: { A: "(1), (2), dan (5)", B: "(1), (3), dan (4)", C: "(2), (4), dan (5)", D: "(3), (4), dan (5)" },
+        answer: "C",
+        explanation: "Yuli : Tri : Asti = 5 : 6 : 9. Yuli = Rp10.000 (1 bagian = Rp2.000). Tri = 6×2.000 = Rp12.000 (2 benar). Asti = 9×2.000 = Rp18.000. Selisih Yuli & Tri = Rp2.000 (4 benar). Jumlah Tri & Asti = Rp30.000 (5 benar)."
+      },
+      {
+        num: 12,
+        text: "Rani memiliki pupuk 1 1/4 kg. Paman memberi pupuk 4 kantong plastik masing-masing beratnya 500 gram. Rani akan menebar pupuk tersebut sebanyak 15 ons di kebun, sedangkan sisanya akan disimpan. Banyak pupuk yang disimpan ... kg.",
+        options: { A: "0,5", B: "1,75", C: "2", D: "2,15" },
+        answer: "B",
+        explanation: "Total pupuk = 1,25 kg + (4 × 0,5 kg) = 1,25 + 2 = 3,25 kg. Ditebar = 15 ons = 1,5 kg. Sisa disimpan = 3,25 - 1,5 = 1,75 kg."
+      },
+      {
+        num: 13,
+        text: "Isna mulai belajar pukul 07.30, istirahat seperempat jam (15 menit), dan selesai pukul 11.15. Vita mulai belajar pukul 08.00, istirahat 10 menit, dan selesai pukul 11.45.\n\nPernyataan yang benar ditunjukkan oleh nomor ...\n1) Lama belajar Isna 2 jam 30 menit.\n2) Lama belajar Isna 3 jam 30 menit.\n3) Lama belajar Vita 3 jam 35 menit.\n4) Lama belajar Vita 2 jam 30 menit.\n5) Isna belajar lebih lama daripada Vita.\n6) Vita belajar lebih lama daripada Isna.",
+        options: { A: "1, 2, dan 3", B: "2, 3, dan 6", C: "1, 3, dan 5", D: "2, 4, dan 6" },
+        answer: "B",
+        explanation: "Isna: 11.15 - 07.30 = 3 jam 45 menit - 15 menit istirahat = 3 jam 30 menit. Vita: 11.45 - 08.00 = 3 jam 45 menit - 10 menit istirahat = 3 jam 35 menit. Jadi Vita belajar lebih lama daripada Isna."
+      },
+      {
+        num: 14,
+        text: "Beni dan Tia berencana ke Alun-alun Wates. Jarak rumah Beni 2,5 km dan jarak rumah Tia 3,0 km. Beni berangkat pukul 07.20 dengan kecepatan 5 km/jam, sedangkan Tia berangkat pukul 07.35. Mereka tiba bersamaan.\n\nKesimpulan yang benar adalah nomor ...\n1) Mereka tiba di Alun-alun Wates pukul 07.30\n2) Mereka tiba di Alun-alun Wates pukul 07.50\n3) Kecepatan Tia bersepeda 10 km/jam\n4) Kecepatan Tia bersepeda 12 km/jam\n5) Kecepatan Beni lebih tinggi daripada kecepatan Tia\n6) Kecepatan Tia lebih tinggi daripada kecepatan Beni",
+        options: { A: "1, 2, dan 4", B: "2, 4, dan 6", C: "3, 5, dan 6", D: "4, 5, dan 6" },
+        answer: "B",
+        explanation: "Waktu Beni = 2,5 / 5 = 0,5 jam (30 menit). Tiba = 07.20 + 00.30 = 07.50 (2 benar). Waktu Tia = 07.50 - 07.35 = 15 menit (0,25 jam). Kecepatan Tia = 3 / 0,25 = 12 km/jam (4 benar). Kecepatan Tia > Beni (6 benar)."
+      },
+      {
+        num: 15,
+        text: "Perhatikan sifat-sifat bangun datar berikut!\ni. Mempunyai satu simetri lipat.\nii. Mempunyai dua pasang sisi sejajar.\niii. Mempunyai dua pasang sudut sama besar.\niv. Kedua diagonalnya berpotongan tegak lurus.\nv. Kedua diagonalnya berpotongan tidak tegak lurus.\n\nSifat-sifat bangun jajar genjang ditunjukkan oleh nomor ...",
+        options: { A: "(i), (iii), dan (v)", B: "(i), (iv), dan (v)", C: "(ii), (iii), dan (v)", D: "(ii), (iv), dan (v)" },
+        answer: "C",
+        explanation: "Jajar genjang tidak memiliki simetri lipat, memiliki dua pasang sisi sejajar (ii), dua pasang sudut sama besar (iii), dan kedua diagonalnya berpotongan tidak tegak lurus (v)."
+      },
+      {
+        num: 16,
+        text: "Sebuah taman kota berbentuk persegi panjang berukuran 150 m × 90 m. Pada area tengah taman ditanami rumput dengan jarak 4 m dari setiap sisi luar taman. Area sekeliling luar dijadikan area olahraga. Luas area olahraga adalah ... m².",
+        media: `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="240" height="130" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <rect x="44" y="44" width="192" height="82" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+          <line x1="20" y1="85" x2="44" y2="85" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="32" y="80" font-size="10" text-anchor="middle" fill="#dc2626">4m</text>
+          <line x1="140" y1="20" x2="140" y2="44" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="155" y="36" font-size="10" fill="#dc2626">4m</text>
+          <text x="140" y="165" font-size="12" font-weight="bold" text-anchor="middle">150 m</text>
+          <text x="275" y="90" font-size="12" font-weight="bold">90 m</text>
+        </svg>`,
+        options: { A: "13.500", B: "11.644", C: "9.888", D: "1.856" },
+        answer: "D",
+        explanation: "Luas luar = 150 × 90 = 13.500 m². Ukuran dalam = (150 - 8) × (90 - 8) = 142 × 82 = 11.644 m². Luas area olahraga = 13.500 - 11.644 = 1.856 m²."
+      },
+      {
+        num: 17,
+        text: "Perhatikan gambar trapesium siku-siku ABCD berikut! Berdasarkan gambar tersebut, pernyataan yang benar adalah nomor ...\n(1) Besar sudut ABC sama dengan besar sudut BAD.\n(2) Besar sudut DCB adalah 100°.\n(3) Bangun tersebut memiliki 2 pasang sudut sama besar.\n(4) Jumlah sudut ADC dan sudut DCB adalah 180°.",
+        media: `<svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,20 140,20 140,105 40,135" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+          <rect x="40" y="20" width="12" height="12" fill="none" stroke="#1e293b"/>
+          <rect x="128" y="20" width="12" height="12" fill="none" stroke="#1e293b"/>
+          <text x="28" y="22" font-size="12" font-weight="bold">A</text>
+          <text x="148" y="22" font-size="12" font-weight="bold">B</text>
+          <text x="148" y="110" font-size="12" font-weight="bold">C</text>
+          <text x="28" y="140" font-size="12" font-weight="bold">D</text>
+          <text x="115" y="100" font-size="11" font-weight="bold" fill="#dc2626">60°</text>
+        </svg>`,
+        options: { A: "(1) dan (3)", B: "(1) dan (4)", C: "(2) dan (3)", D: "(2) dan (4)" },
+        answer: "B",
+        explanation: "Sudut A dan B sama-sama siku-siku (90°), sehingga ∠ABC = ∠BAD (1 benar). Total sudut segi empat 360°, maka ∠ADC + ∠DCB = 360° - 180° = 180° (4 benar)."
+      },
+      {
+        num: 18,
+        text: "Pak Herman memiliki kebun berbentuk L dengan sisi atas 32 m dan sisi kiri 28 m. Beliau ingin menanam pohon di sekeliling kebun dengan jarak antarpohon 4 meter dan terdapat pintu masuk berukuran 4 meter di salah satu sisinya. Banyak pohon yang diperlukan ada ... batang.",
+        options: { A: "29", B: "30", C: "31", D: "32" },
+        answer: "A",
+        explanation: "Keliling bangun L = 2 × (32 + 28) = 120 m. Dikurangi pintu masuk 4 m = 116 m. Banyak pohon = 116 / 4 = 29 batang."
+      },
+      {
+        num: 19,
+        text: "Di tengah kota dibuat taman berbentuk 1 lingkaran penuh ditambah 2 setengah lingkaran di kiri dan kanan (total setara 2 lingkaran) dengan diameter masing-masing 21 m. Tiang lampu dipasang mengelilingi taman tersebut dengan jarak antar tiang 3 m. Banyak tiang lampu yang dipasang adalah ...",
+        options: { A: "59 batang", B: "58 batang", C: "44 batang", D: "40 batang" },
+        answer: "B",
+        explanation: "Keliling 1 lingkaran penuh = π × d = 22/7 × 21 = 66 m. Keliling 2 setengah lingkaran = 66 + 2(21) = 108 m. Total keliling = 66 + 108 = 174 m. Banyak tiang = 174 / 3 = 58 batang."
+      },
+      {
+        num: 20,
+        text: "Perhatikan gambar lingkaran berdiameter 84 cm! Luas daerah yang diarsir (seperempat lingkaran) adalah ... cm² (π = 22/7).",
+        media: `<svg width="180" height="160" viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="70" r="55" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="5"/>
+          <path d="M90,70 L90,15 A55,55 0 0,1 145,70 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+          <rect x="90" y="58" width="12" height="12" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+          <line x1="35" y1="140" x2="145" y2="140" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="90" y="155" font-size="12" font-weight="bold" text-anchor="middle">84 cm</text>
+        </svg>`,
+        options: { A: "1.386", B: "4.158", C: "5.544", D: "6.468" },
+        answer: "A",
+        explanation: "Diameter = 84 cm → r = 42 cm. Luas 1/4 lingkaran = 1/4 × 22/7 × 42 × 42 = 1.386 cm²."
+      },
+      {
+        num: 21,
+        text: "Perhatikan jaring-jaring kubus dengan pola: baris atas [6], baris tengah [1, 2, 3, 4], baris bawah [5]. Jika nomor 1 sebagai tutup kubus, maka alas kubus adalah nomor ...",
+        options: { A: "6", B: "5", C: "3", D: "2" },
+        answer: "C",
+        explanation: "Pada pola jaring-jaring 1-2-3-4 memanjang, sisi yang berhadapan berselang satu kotak. Jadi tutup nomor 1 berhadapan dengan alas nomor 3."
+      },
+      {
+        num: 22,
+        text: "Perhatikan bak penampungan berbentuk tabung dengan jari-jari alas 7 dm dan tinggi 30 dm (π = 22/7).\n\nPernyataan berikut:\n(1) Volume bak penampungan tersebut adalah 4.520 dm³.\n(2) Setengah bagian dari bak berisi air. Volume air 2.310 dm³.\n(3) Di dalam bak berisi air 1.540 dm³, lalu ditambah 924 dm³. Ketinggian air menjadi 16 dm.\n(4) Bak berisi penuh, lalu digunakan 1/3 bagian. Volume air tersisa 3.080 dm³.\n(5) Di dalam bak berisi 1.155 dm³, diisi 1/6 bagian. Volume menjadi 1.825 dm³.\n\nPernyataan yang benar ditunjukkan oleh nomor ...",
+        options: { A: "(2), (3), (4)", B: "(2), (3), (5)", C: "(2), (4), (5)", D: "(3), (4), (5)" },
+        answer: "A",
+        explanation: "Volume tabung = 22/7 × 7 × 7 × 30 = 4.620 dm³. (2) 1/2 × 4.620 = 2.310 dm³ (Benar). (3) 1.540+924 = 2.464 dm³ → t = 2.464 / 154 = 16 dm (Benar). (4) Sisa 2/3 × 4.620 = 3.080 dm³ (Benar)."
+      },
+      {
+        num: 23,
+        text: "Pak Tirta memiliki kolam renang dengan ukuran panjang 25 meter, lebar 9 meter, dan kedalaman 3 meter. Bagian dalam kolam renang (tanpa tutup) akan dicat dengan biaya Rp35.000,00 per m². Biaya pengecatan kolam renang tersebut adalah ...",
+        options: { A: "Rp 23.625.000,00", B: "Rp 22.890.000,00", C: "Rp 15.015.000,00", D: "Rp 11.445.000,00" },
+        answer: "C",
+        explanation: "Luas permukaan dalam = (p×l) + 2(p×t + l×t) = (25×9) + 2(75 + 27) = 225 + 204 = 429 m². Biaya = 429 × Rp35.000 = Rp15.015.000,00."
+      },
+      {
+        num: 24,
+        text: "Perhatikan bangun datar berbentuk bintang/bunga 4 kelopak simetris dengan 1 pita diagonal biru di tengah. Banyaknya simetri lipat bangun tersebut adalah ...",
+        media: `<svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(70,70)">
+            <rect x="-22" y="-10" width="44" height="20" fill="#0ea5e9" transform="rotate(-45)" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="0,-55 15,-22 0,0 -15,-22" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="0,55 15,22 0,0 -15,22" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="-55,0 -22,15 0,0 -22,-15" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="55,0 22,15 0,0 22,-15" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+          </g>
+        </svg>`,
+        options: { A: "2", B: "4", C: "6", D: "8" },
+        answer: "A",
+        explanation: "Karena terdapat motif biru hanya pada satu sumbu diagonal, maka bangun tersebut hanya memiliki 2 sumbu simetri lipat (diagonal ke kanan atas dan kiri atas)."
+      },
+      {
+        num: 25,
+        text: "Data berat badan siswa kelas VI SD Maju Jaya (kg):\n30, 29, 42, 34, 37, 37, 27, 42, 30, 50, 34, 45, 29, 42,\n37, 42, 34, 50, 29, 42, 45, 30, 50, 37, 29, 27, 42, 37\n\nTabel frekuensi yang sesuai adalah ...",
+        options: {
+          A: "27(2), 29(4), 30(3), 34(3), 37(5), 42(7), 45(1), 50(3)",
+          B: "27(2), 29(4), 30(3), 34(3), 37(5), 42(6), 45(2), 50(3)",
+          C: "27(2), 29(4), 30(4), 34(3), 37(4), 42(6), 45(2), 50(3)",
+          D: "27(2), 29(4), 30(3), 34(3), 37(4), 42(6), 45(3), 50(3)"
+        },
+        answer: "B",
+        explanation: "Total 28 data: 27=2, 29=4, 30=3, 34=3, 37=5, 42=6, 45=2, 50=3."
+      },
+      {
+        num: 26,
+        text: "Data jumlah siswa kelas I–VI SD Prestasi Tahun 2023/2024:\n• Kelas I: L=12, P=14\n• Kelas II: L=10, P=8\n• Kelas III: L=15, P=12\n• Kelas IV: L=10, P=10\n• Kelas V: L=9, P=13\n• Kelas VI: L=14, P=11\n\nManakah pernyataan pasangan batang yang benar sesuai tabel?",
+        options: {
+          A: "Kelas III (L=16, P=12) dan Kelas V (L=9, P=13)",
+          B: "Kelas III (L=15, P=12) dan Kelas V (L=9, P=13)",
+          C: "Kelas III (L=16, P=12) dan Kelas V (L=10, P=13)",
+          D: "Kelas III (L=15, P=12) dan Kelas V (L=10, P=13)"
+        },
+        answer: "B",
+        explanation: "Sesuai tabel SD Prestasi, Kelas III memiliki siswa L=15, P=12 dan Kelas V memiliki siswa L=9, P=13."
+      },
+      {
+        num: 27,
+        text: "Nilai Pandu selama lima kali ulangan harian adalah 100, 86, 90, 88, dan 98. Pandu memiliki target nilai rata-rata 93 dari 6 kali ulangan. Nilai ulangan minimal yang harus dicapai Pandu pada ulangan harian keenam adalah ...",
+        options: { A: "90", B: "94", C: "96", D: "98" },
+        answer: "C",
+        explanation: "Jumlah target 6 ulangan = 6 × 93 = 558. Jumlah 5 ulangan = 100+86+90+88+98 = 462. Nilai ke-6 = 558 - 462 = 96."
+      },
+      {
+        num: 28,
+        text: "Berdasarkan Diagram Nilai Ulangan SD Sami Jaya (Nilai: Laki-laki / Perempuan):\n• 70: L=5, P=9 | 75: L=6, P=8 | 80: L=8, P=9 | 85: L=2, P=6 | 90: L=8, P=4 | 95: L=2, P=4\n\nPerhatikan pernyataan:\n1) Siswa yang mengikuti ulangan ada 71 siswa.\n2) Siswa yang mendapat nilai tertinggi ada 16 siswa.\n3) Siswa yang mendapat nilai di atas 80 ada 26 siswa.\n4) Siswa laki-laki yang mengikuti ulangan berjumlah 32.\n\nPernyataan yang benar adalah nomor ...",
+        options: { A: "1) dan 2)", B: "1) dan 3)", C: "2) dan 3)", D: "3) dan 4)" },
+        answer: "B",
+        explanation: "Total L = 5+6+8+2+8+2 = 31. Total P = 9+8+9+6+4+4 = 40. Total semua siswa = 71 (1 benar). Siswa nilai di atas 80 (85, 90, 95) = (2+6)+(8+4)+(2+4) = 8+12+6 = 26 siswa (3 benar)."
+      },
+      {
+        num: 29,
+        text: "Perhatikan diagram lingkaran hasil survei buah favorit! Anggur 35%, Jeruk 10%, Mangga siku-siku (25%), Durian (15%), dan Apel. Apabila jumlah yang suka anggur dan jeruk ada 225 orang, maka banyaknya orang yang menyukai buah apel ada ... orang.",
+        media: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="80" r="65" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+          <line x1="80" y1="80" x2="80" y2="15" stroke="#1e293b" stroke-width="2"/>
+          <line x1="80" y1="80" x2="136" y2="47" stroke="#1e293b" stroke-width="2"/>
+          <line x1="80" y1="80" x2="112" y2="136" stroke="#1e293b" stroke-width="2"/>
+          <line x1="80" y1="80" x2="55" y2="140" stroke="#1e293b" stroke-width="2"/>
+          <line x1="80" y1="80" x2="25" y2="115" stroke="#1e293b" stroke-width="2"/>
+          <text x="48" y="65" font-size="10" font-weight="bold">Anggur 35%</text>
+          <text x="90" y="38" font-size="10" font-weight="bold">Durian</text>
+          <text x="108" y="92" font-size="10" font-weight="bold">Mangga</text>
+          <text x="72" y="130" font-size="10" font-weight="bold">Apel</text>
+          <text x="35" y="110" font-size="10" font-weight="bold">Jeruk 10%</text>
+        </svg>`,
+        options: { A: "15", B: "30", C: "75", D: "125" },
+        answer: "C",
+        explanation: "Anggur + Jeruk = 35% + 10% = 45% = 225 orang (1% = 5 orang). Persentase Apel = 100% - (35%+10%+25%+15%) = 15%. Banyak penyuka apel = 15 × 5 = 75 orang."
+      },
+      {
+        num: 30,
+        text: "Data ekstrakurikuler SD Makmur (Kelas IV, V, VI):\n• Marching Band: 16, 18, 18\n• Bela Diri: 15, 11, 13\n• Sepak Bola: 12, 20, 21\n• Menari: 12, 10, 11\n\nPernyataan yang benar adalah ...\n1) Ekstrakurikuler paling sedikit diikuti siswa yaitu bela diri.\n2) Modus ekstrakurikuler yang diikuti siswa adalah marching band.\n3) Modus ekstrakurikuler yang diikuti siswa adalah sepak bola.\n4) Ekstrakurikuler terbanyak ketiga yaitu bela diri.",
+        options: { A: "1) dan 2)", B: "1) dan 4)", C: "2) dan 3)", D: "3) dan 4)" },
+        answer: "D",
+        explanation: "Total peserta: Marching Band=52, Bela Diri=39, Sepak Bola=53, Menari=33. Modus terbanyak adalah Sepak Bola (53) → (3) Benar. Urutan terbanyak: 1) Sepak Bola, 2) Marching Band, 3) Bela Diri → (4) Benar."
+      }
+    ];
+
+    // State
+    let student = {};
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flagged = {};
+    let remainingSeconds = EXAM_DURATION_SECONDS;
+    let timerInterval = null;
+
+    // Elements
+    const loginSection = document.getElementById("loginSection");
+    const examSection = document.getElementById("examSection");
+    const resultSection = document.getElementById("resultSection");
+    const timerBox = document.getElementById("timerBox");
+    const timerText = document.getElementById("timerText");
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      student = {
+        nama: document.getElementById("namaLengkap").value.trim(),
+        sekolah: document.getElementById("asalSekolah").value.trim(),
+        tglLahir: document.getElementById("tanggalLahir").value,
+        absen: document.getElementById("nomorAbsen").value.trim()
+      };
+      startExam();
+    });
+
+    function startExam() {
+      loginSection.classList.add("hidden");
+      examSection.classList.remove("hidden");
+      timerBox.classList.remove("hidden");
+      document.getElementById("studentMiniInfo").innerHTML =
+        `<strong>${student.nama}</strong> (Absen: ${student.absen})<br>${student.sekolah}<br>Lahir: ${student.tglLahir}`;
+      renderNav();
+      renderQuestion(0);
+      startTimer();
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 300) timerBox.classList.add("warning");
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const s = String(remainingSeconds % 60).padStart(2, "0");
+      timerText.textContent = `${m}:${s}`;
+    }
+
+    function renderNav() {
+      const navGrid = document.getElementById("navGrid");
+      navGrid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.num;
+        btn.className = "nav-btn";
+        if (idx === currentIndex) btn.classList.add("current");
+        if (flagged[idx]) btn.classList.add("flagged");
+        else if (userAnswers[idx]) btn.classList.add("answered");
+        btn.onclick = () => renderQuestion(idx);
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = QUESTIONS[idx];
+      document.getElementById("questionNumberTitle").textContent = `Soal No. ${q.num} dari ${QUESTIONS.length}`;
+      document.getElementById("questionContent").textContent = q.text;
+
+      const mediaDiv = document.getElementById("questionMedia");
+      if (q.media) {
+        mediaDiv.innerHTML = q.media;
+        mediaDiv.classList.remove("hidden");
+      } else {
+        mediaDiv.classList.add("hidden");
+      }
+
+      const optsDiv = document.getElementById("optionsContainer");
+      optsDiv.innerHTML = "";
+      Object.entries(q.options).forEach(([key, val]) => {
+        const item = document.createElement("div");
+        item.className = "option-item" + (userAnswers[idx] === key ? " selected" : "");
+        item.innerHTML = `<div class="opt-key">${key}</div><div class="opt-content">${val}</div>`;
+        item.onclick = () => {
+          userAnswers[idx] = key;
+          renderQuestion(idx);
+        };
+        optsDiv.appendChild(item);
+      });
+
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").disabled = idx === QUESTIONS.length - 1;
+      document.getElementById("flagBtn").textContent = flagged[idx] ? "⚑ Batalkan Ragu" : "⚑ Ragu-ragu";
+      renderNav();
+    }
+
+    document.getElementById("prevBtn").onclick = () => { if (currentIndex > 0) renderQuestion(currentIndex - 1); };
+    document.getElementById("nextBtn").onclick = () => { if (currentIndex < QUESTIONS.length - 1) renderQuestion(currentIndex + 1); };
+    document.getElementById("flagBtn").onclick = () => { flagged[currentIndex] = !flagged[currentIndex]; renderQuestion(currentIndex); };
+
+    const modal = document.getElementById("confirmModal");
+    document.getElementById("finishBtn").onclick = () => {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("confirmText").textContent =
+        `Anda telah menjawab ${answeredCount} dari ${QUESTIONS.length} soal. Yakin ingin mengakhiri ujian?`;
+      modal.classList.remove("hidden");
+    };
+    document.getElementById("cancelFinishBtn").onclick = () => modal.classList.add("hidden");
+    document.getElementById("confirmFinishBtn").onclick = () => { modal.classList.add("hidden"); finishExam(); };
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      examSection.classList.add("hidden");
+      timerBox.classList.add("hidden");
+      resultSection.classList.remove("hidden");
+
+      const usedSec = EXAM_DURATION_SECONDS - remainingSeconds;
+      const usedM = String(Math.floor(usedSec / 60)).padStart(2, "0");
+      const usedS = String(usedSec % 60).padStart(2, "0");
+
+      let correct = 0, wrong = 0, empty = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.answer;
+        if (!uAns) empty++;
+        else if (isCorrect) correct++;
+        else wrong++;
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+        div.innerHTML = `
+          <div class="review-meta">
+            <strong>Soal No. ${q.num}</strong>
+            <span class="pill ${isCorrect ? "correct" : "wrong"}">${isCorrect ? "✓ BENAR" : (uAns ? "✗ SALAH" : "• KOSONG")}</span>
+          </div>
+          <div style="font-size:14px; margin-bottom:8px; white-space:pre-line;">${q.text}</div>
+          <div style="font-size:13.5px;">
+            Jawaban Anda: <strong>${uAns ? uAns + ". " + q.options[uAns] : "Tidak dijawab"}</strong><br>
+            Kunci Jawaban: <strong style="color:var(--success)">${q.answer}. ${q.options[q.answer]}</strong>
+          </div>
+          <div class="pembahasan-box">
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      const score = ((correct / QUESTIONS.length) * 100).toFixed(1).replace(/\.0$/, "");
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statEmpty").textContent = empty;
+      document.getElementById("statTime").textContent = `${usedM}:${usedS}`;
+      document.getElementById("resultStudentInfo").textContent =
+        `${student.nama} | Absen: ${student.absen} | ${student.sekolah} | Tgl Lahir: ${student.tglLahir}`;
+
+      // KIRIM HASIL KE GOOGLE SHEETS
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxIr8laQ2SrlAy5aEQ47sRZioLXewEMHf8J1uYQpwtE6z9PVO4Fw239BimoEV-ousSp/exec";
+      const sheetStatus = document.getElementById("sheetStatus");
+
+      const ringkasanJawaban = QUESTIONS.map((q, idx) =>
+        `${q.num}:${userAnswers[idx] || "-"}`
+      ).join(", ");
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          nama: student.nama,
+          sekolah: student.sekolah,
+          tglLahir: student.tglLahir,
+          absen: student.absen,
+          skor: score,
+          benar: correct,
+          salah: wrong,
+          kosong: empty,
+          durasi: `${usedM}:${usedS}`,
+          jawaban: ringkasanJawaban
+        })
+      }).then(() => {
+        sheetStatus.textContent = "✅ Hasil berhasil terkirim ke Google Sheets";
+      }).catch(err => {
+        sheetStatus.textContent = "⚠️ Gagal mengirim hasil (periksa koneksi internet)";
+        console.error("Gagal mengirim hasil:", err);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
